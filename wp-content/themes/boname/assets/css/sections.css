@@ -1,0 +1,122 @@
+@layer sections {
+  /* Hero: kinowe zdjęcie sali na pełną wysokość, na dole cienka linia z adresem i dzisiejszymi godzinami. */
+  .hero { position: relative; min-height: min(max(680px, 100svh), 1040px); background: var(--pine); color: var(--white); display: grid; grid-template-rows: 1fr auto; overflow: clip; isolation: isolate; }
+  .hero__bg { position: absolute; inset: 0; z-index: -1; }
+  .hero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+  .hero__bg::after { content: ""; position: absolute; inset: 0; background:
+      linear-gradient(90deg, rgb(8 26 19 / .88) 0%, rgb(8 26 19 / .66) 40%, rgb(8 26 19 / .18) 75%, rgb(8 26 19 / .06) 100%),
+      linear-gradient(0deg, rgb(8 26 19 / .8) 0%, transparent 40%),
+      linear-gradient(180deg, rgb(8 26 19 / .55) 0%, transparent 22%); }
+  .hero__inner { align-self: end; padding-block: calc(var(--header-h) + 64px) clamp(48px, 7vh, 88px); }
+  .hero__title { max-width: 13em; font-size: clamp(2.75rem, 5.4vw, 5.25rem); line-height: 1.02; }
+  .hero__lead { margin-top: 28px; max-width: 32em; font-size: clamp(1.125rem, 1.4vw, 1.3125rem); color: var(--white); }
+  .hero .btn-row { margin-top: 40px; }
+  .hero__bar { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap; padding-block: 20px 24px; border-top: 1px solid rgb(255 255 255 / .28); font-size: 1rem; color: var(--white); }
+  .hero__bar a { display: inline-block; padding-block: 8px; color: var(--white); text-decoration: none; }
+  .hero__bar a:hover { text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .hero { min-height: max(640px, 92svh); }
+    .hero__bg img { object-position: 62% 70%; }
+    .hero__bg::after { background: linear-gradient(0deg, rgb(8 26 19 / .94) 0%, rgb(8 26 19 / .78) 55%, rgb(8 26 19 / .3) 82%, rgb(8 26 19 / .55) 100%); }
+    .hero__title { font-size: clamp(2.375rem, 9.6vw, 3.5rem); }
+  }
+
+  /* Najbliższe wydarzenie: jedna linia pod górą strony, widoczna tylko przy zaplanowanym wydarzeniu. */
+  .next-event { background: var(--green); color: var(--white); }
+  .next-event .btn { border-color: var(--white); color: var(--white); }
+  .next-event .btn:hover { background: var(--white); color: var(--pine); }
+  .next-event__inner { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) auto; align-items: center; gap: 12px clamp(24px, 4vw, 64px); padding-block: clamp(24px, 3vw, 36px); }
+  .next-event__label { font-size: 1rem; color: var(--white); }
+  .next-event__main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
+  .next-event__title { font-size: clamp(1.625rem, 2.4vw, 2.25rem); }
+  .next-event__date { font-size: 1.0625rem; }
+  @media (max-width: 900px) {
+    .next-event__inner { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+    .next-event__main { display: grid; gap: 6px; }
+  }
+
+  /* O restauracji: tekst i dwa nałożone zdjęcia, mniejsze przesunięte w dół. */
+  .story { padding-block: var(--section); }
+  .story__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 128px); align-items: center; }
+  .story__text p { margin-top: 28px; font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.65; }
+  .story__text p:last-child { margin-top: 40px; }
+  .story__media { position: relative; padding-bottom: clamp(48px, 8vw, 120px); }
+  .story__media img:first-child { width: 78%; margin-left: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .story__media img:last-child { position: absolute; left: 0; bottom: 0; width: 44%; aspect-ratio: 1; object-fit: cover; border: clamp(6px, .8vw, 12px) solid var(--paper); }
+  @media (max-width: 900px) { .story__grid { grid-template-columns: 1fr; } }
+
+  /* Karta: lista dań z cenami jak w menu i duże zdjęcie dania. */
+  .carte { background: var(--pine); color: var(--white); padding-block: var(--section); }
+  .carte__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 7vw, 128px); align-items: center; }
+  .carte__lead { margin-top: 24px; max-width: 34em; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); color: var(--mist); }
+  .carte__list { margin-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line-light); }
+  .carte__item { padding-block: 18px; border-bottom: 1px solid var(--line-light); }
+  .carte__top { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+  .carte__name { font-size: clamp(1.375rem, 1.8vw, 1.625rem); }
+  .carte__price { font-size: 1.125rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .carte__desc { margin-top: 4px; max-width: 46em; font-size: 1rem; line-height: 1.5; color: var(--mist); }
+  .carte__more { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: clamp(32px, 4vw, 48px); }
+  .carte__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .carte__photo figcaption { margin-top: 12px; font-size: 1rem; color: var(--mist); }
+  @media (max-width: 900px) {
+    .carte__grid { grid-template-columns: 1fr; }
+    .carte__media { order: -1; }
+    .carte__photo img { aspect-ratio: 4 / 3; }
+  }
+
+  /* Godziny jak plakat: duże godziny, dwie kolumny z liniami, pionowe zdjęcie. */
+  .hours { background: var(--paper-2); padding-block: var(--section); }
+  .hours__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(40px, 7vw, 128px); align-items: stretch; }
+  .hours__big { margin-top: 12px; max-width: none; font-family: var(--font-serif); font-size: clamp(3.5rem, 9vw, 8.5rem); line-height: 1; letter-spacing: -.03em; font-variant-numeric: lining-nums; white-space: nowrap; }
+  .hours__lead { margin-top: 20px; font-size: 1.1875rem; }
+  .hours__tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(36px, 4vw, 56px); border-top: 1px solid var(--ink); }
+  .hours__table { width: 100%; align-self: start; border-collapse: separate; border-spacing: 0; }
+  .hours__table + .hours__table { border-left: 1px solid var(--line-dark); }
+  .hours__table:first-child { padding-right: clamp(20px, 3vw, 40px); }
+  .hours__table + .hours__table { padding-left: clamp(20px, 3vw, 40px); }
+  .hours__table caption { text-align: left; font-family: var(--font-serif); font-size: 1.5rem; padding-block: 20px 6px; }
+  .hours__table th, .hours__table td { padding: 12px 0; border-bottom: 1px solid var(--line-dark); font-weight: 400; text-align: left; font-size: 1.0625rem; }
+  .hours__table td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 16px; }
+  .hours__table tr.is-today th, .hours__table tr.is-today td { font-weight: 600; }
+  .hours__cta { margin-top: clamp(36px, 4vw, 48px); align-items: center; gap: 12px 28px; }
+  .hours__tel { display: inline-block; padding-block: 8px; font-size: 1.25rem; font-weight: 500; color: var(--ink); }
+  .hours__media img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; }
+  @media (max-width: 1100px) {
+    .hours__grid { grid-template-columns: 1fr; }
+    .hours__media img { min-height: 0; aspect-ratio: 16 / 9; height: auto; }
+  }
+  @media (max-width: 600px) {
+    .hours__tables { grid-template-columns: 1fr; }
+    .hours__media img { aspect-ratio: 4 / 3; }
+    .hours__table:first-child { padding-right: 0; }
+    .hours__table + .hours__table { border-left: 0; padding-left: 0; }
+  }
+
+  /* Wnętrze: szerokie zdjęcie ogrodu i trzy mniejsze w nierównym rytmie. */
+  .room { padding-block: var(--section); background: var(--sage); }
+  .room__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+  .room__grid { display: grid; grid-template-columns: 5fr 3fr 4fr; gap: clamp(12px, 1.6vw, 24px); margin-top: clamp(40px, 5vw, 64px); align-items: start; }
+  .room__grid img { width: 100%; object-fit: cover; }
+  .room__grid img:first-child { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+  .room__grid img:nth-child(2) { aspect-ratio: 4 / 3; }
+  .room__grid img:nth-child(3) { aspect-ratio: 3 / 4; margin-top: clamp(24px, 4vw, 64px); }
+  .room__grid img:nth-child(4) { aspect-ratio: 1; }
+  @media (max-width: 800px) {
+    .room__grid { grid-template-columns: 1fr 1fr; }
+    .room__grid img:first-child { aspect-ratio: 16 / 10; }
+    .room__grid img:nth-child(2) { grid-column: 1 / -1; }
+    .room__grid img:nth-child(3) { margin-top: 0; aspect-ratio: 3 / 4; }
+    .room__grid img:nth-child(4) { aspect-ratio: 3 / 4; }
+  }
+
+  /* Rezerwacja: przyciemnione zdjęcie sali i krótki formularz w jednej linii. */
+  .book { position: relative; background: var(--pine); color: var(--white); padding-block: var(--section); isolation: isolate; overflow: clip; }
+  .book__bg { position: absolute; inset: 0; z-index: -1; }
+  .book__bg img { width: 100%; height: 100%; object-fit: cover; }
+  .book__bg::after { content: ""; position: absolute; inset: 0; background: rgb(8 26 19 / .8); }
+  .book__inner { display: grid; justify-items: center; text-align: center; }
+  .book__lead { margin-top: 16px; font-size: 1.125rem; }
+  .book .form__note { text-align: center; }
+  .book .form { width: 100%; margin-top: clamp(32px, 4vw, 48px); text-align: left; }
+}

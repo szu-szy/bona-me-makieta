@@ -1,0 +1,97 @@
+/* Panel: większa czcionka i spokojny układ na ekranach restauracji */
+.pk #wpbody-content { font-size: 16px; line-height: 1.5; }
+.pk-wrap { max-width: 1180px; }
+.pk-naglowek { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 8px; }
+.pk .pk-naglowek h1 { padding: 0; font-size: 28px; font-weight: 600; }
+.pk #wpbody-content h2 { font-size: 20px; }
+.pk .button { font-size: 15px; min-height: 40px; line-height: 38px; padding-inline: 16px; }
+.pk .button-hero { font-size: 16px; min-height: 46px; line-height: 44px; padding-inline: 28px; }
+.pk-opis { max-width: 46em; margin: 6px 0 16px; font-size: 16px; color: #3c434a; }
+.pk-pomoc { margin: 6px 0 0; font-size: 14px; color: #50575e; }
+
+.pk-karta { margin: 0 0 12px; background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; }
+.pk-karta > summary { display: flex; align-items: baseline; gap: 14px; padding: 14px 20px; cursor: pointer; }
+.pk-karta > summary::before { content: "+"; width: 16px; font-size: 22px; line-height: 1; color: #2271b1; }
+.pk-karta[open] > summary::before { content: "-"; }
+.pk-karta > summary:focus-visible, .pk-ustawienia > summary:focus-visible { outline: 2px solid #2271b1; outline-offset: -2px; }
+.pk #wpbody-content .pk-karta > summary h2 { margin: 0; padding: 0; font-size: 18px; font-weight: 600; }
+.pk-ile { font-size: 15px; color: #50575e; }
+.pk-karta__tresc { padding: 4px 20px 20px; border-top: 1px solid #dcdcde; }
+.pk-siatka { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 18px 24px; margin-top: 14px; }
+.pk-siatka > .pk-godziny, .pk-siatka > p { grid-column: 1 / -1; margin: 0; }
+
+.pk-pole label, .pk-etykieta { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600; }
+.pk-pole input:not([type="checkbox"]), .pk-pole select, .pk-pole textarea { width: 100%; max-width: none; min-height: 42px; padding: 6px 12px; font-size: 16px; line-height: 1.5; }
+.pk-pole--szerokie { grid-column: 1 / -1; }
+.pk-pole--tak { align-self: center; }
+.pk-pole--tak label, .pk-widoczna { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; font-weight: 400; }
+.pk input[type="checkbox"] { width: 22px; height: 22px; margin: 0; }
+.pk input[type="checkbox"]:checked::before { width: 26px; height: 26px; margin: -3px 0 0 -4px; }
+.pk-media__podglad { height: 170px; overflow: hidden; background: #f0f0f1; border: 1px solid #dcdcde; }
+.pk-media__podglad:empty { height: 40px; }
+.pk-media__podglad:empty::before { content: "Brak zdjęcia"; display: block; padding: 8px 12px; font-size: 14px; color: #50575e; }
+.pk-media__podglad img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pk-media__podglad span { display: block; padding: 12px; font-size: 15px; overflow-wrap: anywhere; }
+.pk-media__przyciski { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
+.pk .button-link { min-height: 40px; font-size: 15px; }
+.pk .pk-usun { color: #b32d2e; }
+
+.pk-narzedzia { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 0 0 18px; }
+.pk-narzedzia .pk-pole { min-width: min(100%, 260px); }
+.pk-szukaj { margin-left: auto; }
+.pk-historia { margin-top: 28px; padding-top: 20px; border-top: 1px solid #c3c4c7; }
+.pk-ustawienia { margin: 14px 0; }
+.pk-ustawienia > summary { padding: 8px 0; font-size: 15px; font-weight: 600; color: #2271b1; cursor: pointer; }
+
+.pk-wiersze { margin: 16px 0; padding: 0; list-style: none; }
+.pk-wiersz { margin: 0; padding: 16px 0; border-top: 1px solid #dcdcde; }
+.pk-wiersz.jest-ukryta { background: repeating-linear-gradient(135deg, #f6f7f7 0 10px, #fff 10px 20px); }
+.pk-wiersz[hidden], .pk-karta[hidden] { display: none; }
+.pk-wiersz__pola { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px 16px; }
+.pk-wiersz__narzedzia { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; }
+.pk-wiersz__narzedzia .pk-widoczna { margin-right: auto; }
+.pk .pk-strzalka { min-width: 42px; padding-inline: 0; text-align: center; }
+.pk-wiersze--menu .pk-wiersz__pola { grid-template-columns: minmax(0, 1.2fr) 110px minmax(0, 2fr) 190px; }
+.pk-wiersze--opinie .pk-wiersz__pola { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr); }
+/* Wydarzenia: nazwa, data i godzina w linii, pod nimi szeroki opis i cena, zdjęcie z boku. */
+.pk-wiersze--wydarzenia textarea { min-height: 7.5em; }
+@media (min-width: 1280px) {
+  .pk-wiersze--wydarzenia .pk-wiersz__pola { grid-template-columns: minmax(0, 2fr) 180px 150px 240px; }
+  .pk-wiersze--wydarzenia .pk-wiersz__pola > :nth-child(4), .pk-wiersze--wydarzenia .pk-wiersz__pola > :nth-child(5) { grid-column: 1 / 4; }
+  .pk-wiersze--wydarzenia .pk-wiersz__pola > :nth-child(6) { grid-column: 4; grid-row: 1 / 4; }
+}
+.pk-wiersze--galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+.pk-wiersze--galeria .pk-wiersz { padding-top: 14px; }
+.pk-wiersze--galeria .pk-wiersz__pola { grid-template-columns: minmax(0, 1fr); }
+
+.pk-zapis { position: sticky; bottom: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; padding: 14px 20px; background: #fff; border: 1px solid #c3c4c7; }
+.pk-komunikat { margin: 0; font-size: 16px; }
+.pk-komunikat--ok { color: #00650d; font-weight: 600; }
+.pk-komunikat--blad { color: #b32d2e; font-weight: 600; }
+
+.pk-stan, .pk-godziny { width: 100%; border-collapse: collapse; background: #fff; }
+.pk-wrap > .pk-stan { max-width: 860px; margin: 18px 0 30px; border: 1px solid #c3c4c7; }
+.pk-stan th, .pk-stan td { padding: 14px 20px; border-bottom: 1px solid #dcdcde; text-align: left; font-size: 16px; vertical-align: middle; }
+.pk-stan th { width: 300px; font-weight: 600; }
+.pk-stan td:last-child:not(:nth-child(2)), .pk-stan tr td:only-of-type:has(.button) { text-align: right; }
+.pk-godziny th, .pk-godziny td { padding: 8px 12px 8px 0; text-align: left; font-size: 16px; }
+.pk-godziny tbody th { font-weight: 400; }
+.pk-godziny input:not([type="checkbox"]) { min-height: 42px; font-size: 16px; }
+.pk-godziny input[type="text"] { width: 100%; }
+
+@media (max-width: 782px) {
+  .pk-szukaj { margin-left: 0; }
+  .pk-wiersze--menu .pk-wiersz__pola, .pk-wiersze--opinie .pk-wiersz__pola { grid-template-columns: minmax(0, 1fr); }
+  .pk-karta > summary { padding-inline: 14px; flex-wrap: wrap; gap: 6px 12px; } .pk-karta__tresc { padding-inline: 14px; }
+  .pk-stan, .pk-stan tbody, .pk-stan tr, .pk-stan th, .pk-stan td { display: block; width: auto; }
+  .pk-stan th, .pk-stan td { padding: 6px 14px; border: 0; } .pk-stan tr { padding-block: 10px; border-bottom: 1px solid #dcdcde; }
+  .pk-stan td:last-child:not(:nth-child(2)), .pk-stan tr td:only-of-type:has(.button) { text-align: left; }
+  .pk-godziny:not([data-wiersze]) thead { display: none; }
+  .pk-godziny:not([data-wiersze]) tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; padding-block: 10px; border-bottom: 1px solid #dcdcde; }
+  .pk-godziny:not([data-wiersze]) :is(th, td) { padding: 0; } .pk-godziny:not([data-wiersze]) td:nth-child(2):has([type="checkbox"]) { text-align: right; }
+  .pk-godziny:not([data-wiersze]) input[type="time"] { width: 100%; }
+  .pk-godziny[data-wiersze] thead { display: none; }
+  .pk-godziny[data-wiersze] tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-block: 12px; border-bottom: 1px solid #dcdcde; }
+  .pk-godziny[data-wiersze] td { padding: 0; } .pk-godziny[data-wiersze] td[data-opis]::before { content: attr(data-opis); display: block; margin-bottom: 4px; font-size: 14px; } .pk-godziny[data-wiersze] input:not([type="checkbox"]) { width: 100%; }
+  .pk-zapis { margin-inline: -10px; }
+}

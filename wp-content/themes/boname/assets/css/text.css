@@ -1,0 +1,9 @@
+@layer sections {
+  .prose { padding-block: clamp(40px, 5vw, 72px) var(--section); max-width: 760px; }
+  .prose h2 { font-size: clamp(1.75rem, 2.6vw, 2.25rem); margin-top: 48px; }
+  .prose > :first-child { margin-top: 0; }
+  .prose p, .prose ul { margin-top: 16px; color: var(--ink-2); }
+  .prose ul { padding-left: 1.2em; }
+  .prose li + li { margin-top: 6px; }
+  .prose a { color: var(--ink); }
+}
